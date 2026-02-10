@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="english">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Consent Widget</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+
+  </head>
+  <body>
+    <div class="widget-container">
+      <div class="header-language-wrapper-container">
+        <div id="language-wrapper" class="d-none">
+          <div class="dropdown">
+            <label for="langSelect">
+              Language Preference <br />
+            </label>
+            <select id="langSelect"></select>
+          </div>
+        </div>
+      </div>
+      <div id="pc-tabs" class="pc-tabs d-none">
+        <div id="tab-current" class="pc-tab active">
+          Current Preference
+        </div>
+        <div id="tab-history" class="pc-tab">
+          Preference History
+        </div>
+      </div>
+
+      <div class="header-container">
+
+        <div id="logo-area" class="logo-area">
+        </div>
+      </div>
+
+      <div class="preview-statements">
+        <div id="consent-root">Loading consent form...</div>
+
+        <div id="historyTab" class="hidden">
+          <div
+            id="historyContainer"
+            class="history-scroll"
+          ></div>
+        </div>
+
+        <div
+          id="error-message"
+          class="error-message"
+        ></div>
+        <div id="toast"></div>
+      </div>
+
+      <div class="full-width-footer-border" id="full-width-footer-border"></div>
+
+      <div class="button-group" id="button-group">
+        <button class="cancel d-none" id="cancelBtn">
+          Cancel
+        </button>
+        <button class="submit d-none" id="submitBtn">
+          Submit
+        </button>
+      </div>
+    </div>
+
+<script>
+  window.consentWidgetConfig = {
+    preferenceFormId: "60ff80ee-a2b2-47dd-83eb-c772c9006aee",
+    preferenceDetailsApiUrl:"https://preprod.pre-dataprivacy.com/cpm-api/preference/v1/export/getPreferenceDetails",
+    preferenceHistoryApiUrl:"https://preprod.pre-dataprivacy.com/cpm-api/preference/v1/export/auditSearch/scroll",
+    submitApiUrl:"https://preprod.pre-dataprivacy.com/cpm-api/consent/v1/createOrUpdateConsent",
+    userToken: "Bearer eyJhbGciOiJIUzM4NCJ9.eyJkYXRhUHJpbmNpcGFsSWQiOnsia2V5IjoiZW1haWwiLCJ2YWx1ZSI6Impha29qaTMxQHlvcG1haWwuY29tIn0sImlhdCI6MTc3MDY5OTYwMywiZXhwIjoxNzcwNzg2MDAzfQ.BooPantR_YB04lWC0oQ-DhEoxPEhe_kO1aIfLMlsf9ssjXvNcmAY1MScU-MUzxAi",
+    dataPrincipalId: {
+      key: "email",
+      value: "jakoji31@yopmail.com"
+    },
+
+    showButtons: true,
+    showLanguageDropdown: true,
+    enableCheckboxes: true,
+    enableRadioButtons: true,
+    enableDropdowns: true,
+
+    footerAlignment: "left"
+  };
+</script>
+ 
+    <script src="script.js"></script>
+  </body>
+</html>
+   
